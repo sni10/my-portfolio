@@ -27,7 +27,7 @@ const slides = await Promise.all(images.map(async (src) => {
     <>
       <button type="button" data-dir="-1" aria-label={s.prev} class="gallery-btn left-2">‹</button>
       <button type="button" data-dir="1" aria-label={s.next} class="gallery-btn right-2">›</button>
-      <span class="gallery-count absolute bottom-2 right-2 rounded-full bg-ink/60 px-2 py-0.5 text-xs text-white">1 / {slides.length}</span>
+      <span class="gallery-count absolute bottom-2 right-2 rounded-full bg-black/60 px-2 py-0.5 text-xs text-white">1 / {slides.length}</span>
     </>
   )}
 </div>

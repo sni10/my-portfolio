@@ -1,8 +1,13 @@
 ---
 import '../styles/global.css';
-import { langs, href, t, type Lang } from '../i18n';
-const { title, lang, page } = Astro.props as { title: string; lang: Lang; page: string };
+import { langs, href, t, authorPhoto, type Lang } from '../i18n';
+const { title, lang, page, description } = Astro.props as { title: string; lang: Lang; page: string; description?: string };
 const s = t[lang];
+const desc = description ?? s.desc;
+const fullTitle = `${title} — ${s.portfolio}`;
+const abs = (p: string) => new URL(p, Astro.site).href;
+const root = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ogLocale = { ru: 'ru_RU', uk: 'uk_UA', en: 'en_US' }[lang];
 const path = page ? `/${page}/` : '/';
 const nav = [
   { href: href(lang, '/'), label: s.projects, active: page === '' || page.startsWith('projects/') },
@@ -13,31 +18,68 @@ const nav = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} — {s.portfolio}</title>
-    {langs.map((l) => <link rel="alternate" hreflang={l} href={href(l, path)} />)}
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={abs(href(lang, path))} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={abs(href(l, path))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(href('ru', path))} />
+    <link rel="sitemap" href={abs(`${root}/sitemap-index.xml`)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={abs(href(lang, path))} />
+    <meta property="og:image" content={abs(root + authorPhoto)} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      (() => {
+        const d = document.documentElement;
+        d.classList.add('js');
+        let saved = null;
+        try { saved = localStorage.getItem('theme'); } catch {}
+        const sys = matchMedia('(prefers-color-scheme: dark)');
+        d.dataset.theme = saved || (sys.matches ? 'dark' : 'light');
+        // follow the system until the visitor picks a theme
+        sys.addEventListener('change', (e) => {
+          try { if (localStorage.getItem('theme')) return; } catch {}
+          d.dataset.theme = e.matches ? 'dark' : 'light';
+        });
+      })();
+    </script>
   </head>
-  <body class="flex min-h-screen flex-col overflow-x-clip">
+  <body class="flex min-h-screen flex-col">
     <header class="sticky top-0 z-10 border-b border-line bg-card/90 backdrop-blur">
-      <div class="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 sm:h-14 sm:flex-nowrap sm:py-0">
         <a href={href(lang, '/')} class="text-lg font-bold text-ink hover:text-accent">{s.portfolio}</a>
-        <nav class="ml-auto flex gap-1 text-sm">
+        <nav class="order-last -ml-3 flex w-full gap-1 text-sm sm:order-none sm:ml-auto sm:w-auto">
           {nav.map((n) => <a href={n.href} class:list={['nav-link', n.active && 'nav-link-active']}>{n.label}</a>)}
         </nav>
-        <div class="flex gap-0.5 border-l border-line pl-2 text-xs uppercase">
+        <div class="ml-auto flex gap-0.5 text-xs uppercase sm:ml-0 sm:border-l sm:border-line sm:pl-2">
           {langs.map((l) => (
             <a href={href(l, path)} hreflang={l} aria-current={l === lang ? 'page' : undefined}
                class:list={['nav-link px-2', l === lang && 'nav-link-active']}>{l === 'uk' ? 'ua' : l}</a>
           ))}
         </div>
+        <button type="button" id="theme-toggle" aria-label={s.theme} title={s.theme}
+                class="nav-link grid size-8 place-items-center p-0 text-base">
+          <span class="dark:hidden" aria-hidden="true">☾</span><span class="hidden dark:inline" aria-hidden="true">☀</span>
+        </button>
       </div>
     </header>
-    <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
-      <slot name="top" />
-      <h1 class="mb-8 text-3xl font-bold sm:text-4xl">{title}</h1>
-      <slot />
+    <!-- full-width clip: cards waiting to slide in sit off-screen, no sideways scroll on phones -->
+    <main class="flex-1 overflow-x-clip">
+      <div class="mx-auto w-full max-w-5xl px-4 py-10">
+        <slot name="top" />
+        <h1 class="mb-8 text-3xl font-bold sm:text-4xl">{title}</h1>
+        <slot />
+      </div>
     </main>
     <script>
+      document.getElementById('theme-toggle')!.addEventListener('click', () => {
+        const d = document.documentElement;
+        d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', d.dataset.theme); } catch {}
+      });
       const io = new IntersectionObserver((entries) => {
         for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       }, { threshold: 0.15 });
