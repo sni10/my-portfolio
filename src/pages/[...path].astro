@@ -27,9 +27,11 @@ const kind = page === 'github' ? 'github' : 'site';
 {p ? (
   <Layout lang={lang} page={page} title={p.title}>
     <a href={href(lang, p.kind === 'github' ? '/github/' : '/')} class="mb-6 inline-block text-sm font-semibold">{s.back}</a>
-    <div class="overflow-hidden rounded-xl border border-line shadow-sm">
-      <Gallery images={p.images} title={p.title} lang={lang} />
-    </div>
+    {p.images.length > 0 && (
+      <div class="overflow-hidden rounded-xl border border-line shadow-sm">
+        <Gallery images={p.images} title={p.title} lang={lang} />
+      </div>
+    )}
     <div class="mt-6 flex flex-col gap-4">
       <p class="text-lg text-muted">{p.summary}</p>
       {p.stack.length > 0 && <ul class="flex flex-wrap gap-1.5">{p.stack.map((x) => <li class="chip">{x}</li>)}</ul>}
