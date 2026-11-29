@@ -1,6 +1,6 @@
 ---
 title: ArtAI.win
-summary: An AI image gallery with automatic uploads, categories, collections and vector-based similar image search.
+summary: A photo gallery with themed collections, favorites and vector-based similar photo search. Photos are uploaded automatically through the API.
 ---
 
 ## Features
