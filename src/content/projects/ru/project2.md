@@ -6,7 +6,7 @@ images:
   - /media/project2/img_1.png
   - /media/project2/img_2.png
 stack: [Python, Django, PostgreSQL, Tailwind, TailAdmin, Docker, CI/CD]
-url: https://185-25-117-74.sslip.io/
+url: https://stat.185-233-44-60.sslip.io/
 repos: https://github.com/sni10/stat-dash
 order: 2
 ---
