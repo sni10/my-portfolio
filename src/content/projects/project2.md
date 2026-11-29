@@ -1,7 +1,10 @@
 ---
 title: Проект 2
-cover: /media/project2/cover.svg
-url: https://example.com
+images:
+  - /media/project2/img.png
+  - /media/project2/img_1.png
+  - /media/project2/img_2.png
+url: https://185-25-117-74.sslip.io/
 order: 2
 ---
 

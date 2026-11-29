@@ -1,0 +1,90 @@
+---
+import sharp from 'sharp';
+import path from 'node:path';
+
+interface Props { images: string[]; title: string }
+const { images, title } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// PhotoSwipe needs real sizes up front: read them from public/ at build time
+const slides = await Promise.all(images.map(async (src) => {
+  const { width, height } = await sharp(path.join(process.cwd(), 'public', src)).metadata();
+  return { src: base + src, width, height };
+}));
+---
+<div class="gallery group relative bg-card-header sm:w-2/5">
+  <div class="gallery-track flex h-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]">
+    {slides.map((s, i) => (
+      <a href={s.src} data-pswp-width={s.width} data-pswp-height={s.height} class="block w-full shrink-0 snap-center">
+        <img src={s.src} alt={`${title} — ${i + 1}`} width={s.width} height={s.height} loading="lazy"
+             class="aspect-video h-full w-full object-cover" />
+      </a>
+    ))}
+  </div>
+  {slides.length > 1 && (
+    <>
+      <button type="button" data-dir="-1" aria-label="Предыдущий скриншот" class="gallery-btn left-2">‹</button>
+      <button type="button" data-dir="1" aria-label="Следующий скриншот" class="gallery-btn right-2">›</button>
+      <span class="gallery-count absolute bottom-2 right-2 rounded-full bg-ink/60 px-2 py-0.5 text-xs text-white">1 / {slides.length}</span>
+    </>
+  )}
+</div>
+
+<script>
+  import PhotoSwipeLightbox from 'photoswipe/lightbox';
+  import 'photoswipe/style.css';
+
+  const WHEEL_LOCK = 350; // ms between wheel-driven slide changes (same as ArtAI)
+
+  // one lightbox per project: slides never mix between cards
+  document.querySelectorAll<HTMLElement>('.gallery').forEach((gallery) => {
+    const track = gallery.querySelector<HTMLElement>('.gallery-track')!;
+    const count = gallery.querySelector('.gallery-count');
+    const n = track.children.length;
+    const current = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i: number) => track.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * track.clientWidth, behavior: 'smooth' });
+
+    gallery.querySelectorAll<HTMLButtonElement>('[data-dir]').forEach((b) =>
+      b.addEventListener('click', () => go(current() + Number(b.dataset.dir))));
+    track.addEventListener('scroll', () => { if (count) count.textContent = `${current() + 1} / ${n}`; }, { passive: true });
+
+    const lightbox = new PhotoSwipeLightbox({
+      gallery: track,
+      children: 'a',
+      pswpModule: () => import('photoswipe'),
+      loop: false,
+      closeTitle: 'Закрыть',
+      zoomTitle: 'Масштаб',
+      arrowPrevTitle: 'Назад',
+      arrowNextTitle: 'Вперёд',
+      errorMsg: 'Не удалось загрузить картинку',
+    });
+    lightbox.on('uiRegister', () => {
+      lightbox.pswp!.ui!.registerElement({
+        name: 'caption',
+        order: 9,
+        isButton: false,
+        appendTo: 'root',
+        onInit: (el, pswp) => {
+          el.style.cssText = 'position:absolute;inset:auto 0 0;padding:2rem 1rem .75rem;text-align:center;color:#fff;font-size:.875rem;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.6))';
+          const sync = () => (el.textContent = `${pswp.currSlide?.data.alt ?? ''} · ${pswp.currIndex + 1} / ${pswp.getNumItems()}`);
+          pswp.on('change', sync);
+          sync();
+        },
+      });
+    });
+    // wheel = next/prev (ctrl+wheel keeps zoom). ponytail: time lock vs trackpad inertia, tune WHEEL_LOCK
+    let wheelAt = 0;
+    lightbox.on('wheel', (e) => {
+      const ev = e.originalEvent;
+      if (ev.ctrlKey) return;
+      e.preventDefault();
+      const d = Math.abs(ev.deltaX) > Math.abs(ev.deltaY) ? ev.deltaX : ev.deltaY;
+      if (Math.abs(d) < 4 || ev.timeStamp - wheelAt < WHEEL_LOCK) return;
+      wheelAt = ev.timeStamp;
+      if (d > 0) lightbox.pswp!.next(); else lightbox.pswp!.prev();
+    });
+    // closing the viewer leaves the mini-gallery on the slide you stopped at
+    lightbox.on('close', () => go(lightbox.pswp!.currIndex));
+    lightbox.init();
+  });
+</script>

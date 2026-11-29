@@ -1,7 +1,10 @@
 ---
 title: Проект 3
-cover: /media/project3/cover.svg
-url: https://example.com
+images:
+  - /media/project3/img.png
+  - /media/project3/img_1.png
+  - /media/project3/img_2.png
+url: https://artai.win/
 order: 3
 ---
 

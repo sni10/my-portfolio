@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
+import Gallery from './Gallery.astro';
 const { kind } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const projects = (await getCollection('projects', (p) => p.data.kind === kind))
   .sort((a, b) => a.data.order - b.data.order);
 const items = await Promise.all(projects.map(async (p) => ({ p, Content: (await render(p)).Content })));
@@ -9,10 +9,10 @@ const items = await Promise.all(projects.map(async (p) => ({ p, Content: (await 
 <div class="flex flex-col gap-8">
   {items.map(({ p, Content }, i) => (
     <article id={p.id} class:list={['reveal card', i % 2 ? 'from-right sm:flex-row-reverse' : 'from-left']}>
-      <img src={base + p.data.cover} alt={p.data.title} loading="lazy" class="aspect-video w-full bg-card-header object-cover sm:w-2/5 sm:aspect-auto" />
+      <Gallery images={p.data.images} title={p.data.title} />
       <div class="flex flex-1 flex-col p-6">
         <h2 class="text-2xl font-semibold">{p.data.title}</h2>
-        {p.data.url && <a href={p.data.url} target="_blank" rel="noopener" class="mt-1 text-sm">{p.data.url}</a>}
+        {p.data.url.map((u) => <a href={u} target="_blank" rel="noopener" class="mt-1 text-sm">{u}</a>)}
         <div class="prose prose-sm mt-4 max-w-none text-muted prose-a:text-accent"><Content /></div>
       </div>
     </article>
