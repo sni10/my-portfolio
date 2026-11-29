@@ -1,4 +1,4 @@
 ---
 title: Supplier Inventory Aggregator
-summary: "Collects supplier prices and stock from Google Sheets, CSV/Excel over HTTP and SFTP, REST APIs. Merges sources and publishes to Kafka."
+summary: "A Kafka consumer that pulls supplier prices and stock from 8 source types (Google Sheets / Drive, CSV / Excel over HTTP and SFTP, XML, REST), normalizes and publishes to Kafka."
 ---

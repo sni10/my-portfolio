@@ -1,4 +1,4 @@
 ---
 title: Keepa API Data Extractor
-summary: "Пошук товарів у Keepa API за брендом і періодом з контролем лімітів токенів. Результати йдуть у RabbitMQ."
+summary: "Воркер Symfony Messenger: за запитом «бренд + період» шукає товари в Keepa з урахуванням лімітів токенів і публікує кожен ASIN у RabbitMQ."
 ---
