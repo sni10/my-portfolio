@@ -5,6 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import ProjectList from '../components/ProjectList.astro';
 import Gallery from '../components/Gallery.astro';
 import Links from '../components/Links.astro';
+import Author from '../components/Author.astro';
 import { langs, defaultLang, getProjects, href, t, type Lang } from '../i18n';
 
 export async function getStaticPaths() {
@@ -38,6 +39,7 @@ const kind = page === 'github' ? 'github' : 'site';
   </Layout>
 ) : (
   <Layout lang={lang} page={page} title={kind === 'github' ? s.github : s.projects}>
+    <Author slot="top" lang={lang} />
     <ProjectList projects={projects.filter((x) => x.kind === kind)} lang={lang} />
   </Layout>
 )}
