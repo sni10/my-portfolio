@@ -1,7 +1,10 @@
 ---
 title: Проект 4
-cover: /media/project4/cover.svg
-url: https://example.com
+images:
+  - /media/project4/img.png
+  - /media/project4/img_1.png
+  - /media/project4/img_2.png
+url: https://renews.me/
 order: 4
 ---
 
@@ -9,3 +12,6 @@ order: 4
 
 - Astro, Tailwind
 - Адаптивная вёрстка
+
+
+[https://renews.me/](https://renews.me/)

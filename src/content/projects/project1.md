@@ -1,11 +1,15 @@
 ---
 title: Проект 1
-cover: /media/project1/cover.svg
-url: https://example.com
+images:
+  - /media/project1/img.png
+  - /media/project1/img_1.png
+  - /media/project1/img_2.png
+url:
+  - https://comments.185-233-44-60.sslip.io/
 order: 1
 ---
 
-Короткое описание сайта: что за клиент, какая задача, стек.
+Короткое описание сайта: какая задача, стек.
 
 - Astro, Tailwind
 - Адаптивная вёрстка
