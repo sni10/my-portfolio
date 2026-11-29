@@ -6,21 +6,30 @@ export const defaultLang: Lang = 'ru';
 
 export const t = {
   ru: {
-    projects: 'Проекты', github: 'GitHub проекты', portfolio: 'Портфолио', more: 'Подробнее →',
+    theme: 'Сменить тему',
+    projects: 'Проекты', github: 'GitHub проекты', portfolio: 'Портфолио',
+    desc: 'Дмитрий — backend-разработчик (Python, PHP): высоконагруженные API, ETL-пайплайны, локальные LLM. Проекты и GitHub.', more: 'Подробнее →',
     back: '← Все проекты', empty: 'Пока пусто.', prev: 'Предыдущий скриншот', next: 'Следующий скриншот',
     close: 'Закрыть', zoom: 'Масштаб', error: 'Не удалось загрузить картинку',
   },
   uk: {
-    projects: 'Проєкти', github: 'GitHub проєкти', portfolio: 'Портфоліо', more: 'Детальніше →',
+    theme: 'Змінити тему',
+    projects: 'Проєкти', github: 'GitHub проєкти', portfolio: 'Портфоліо',
+    desc: 'Дмитро — backend-розробник (Python, PHP): високонавантажені API, ETL-пайплайни, локальні LLM. Проєкти та GitHub.', more: 'Детальніше →',
     back: '← Усі проєкти', empty: 'Поки порожньо.', prev: 'Попередній скріншот', next: 'Наступний скріншот',
     close: 'Закрити', zoom: 'Масштаб', error: 'Не вдалося завантажити зображення',
   },
   en: {
-    projects: 'Projects', github: 'GitHub projects', portfolio: 'Portfolio', more: 'Details →',
+    theme: 'Toggle theme',
+    projects: 'Projects', github: 'GitHub projects', portfolio: 'Portfolio',
+    desc: 'Dmytro — backend engineer (Python, PHP): high-load APIs, ETL pipelines, local LLMs. Projects and GitHub.', more: 'Details →',
     back: '← All projects', empty: 'Nothing here yet.', prev: 'Previous screenshot', next: 'Next screenshot',
     close: 'Close', zoom: 'Zoom', error: 'The image could not be loaded',
   },
 } satisfies Record<Lang, Record<string, string>>;
+
+// author photo in public/: avatar and the link preview image
+export const authorPhoto = '/media/photo_2026-04-28_14-27-48.jpg';
 
 // /my-portfolio + /uk (none for the default language) + path
 export const href = (lang: Lang, path = '/') =>

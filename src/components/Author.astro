@@ -1,12 +1,12 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
-import { type Lang } from '../i18n';
+import { authorPhoto, type Lang } from '../i18n';
 
 const { lang } = Astro.props as { lang: Lang };
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // photo from public/media; missing file = a circle with initials
-const PHOTO = '/media/photo_2026-04-28_14-27-48.jpg';
+const PHOTO = authorPhoto;
 const photo = fs.existsSync(path.join(process.cwd(), 'public', PHOTO)) ? base + PHOTO : null;
 
 const text = {
