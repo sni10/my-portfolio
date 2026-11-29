@@ -1,15 +1,23 @@
 ---
-title: Проект 1
+title: SPA-комментарии
+summary: Древовидные комментарии с обновлениями в реальном времени, вложениями, полнотекстовым поиском и модерацией.
 images:
   - /media/project1/img.png
   - /media/project1/img_1.png
   - /media/project1/img_2.png
-url:
-  - https://comments.185-233-44-60.sslip.io/
+stack: [Python, DRF, GraphQL, WebSocket, MySQL, Redis, RabbitMQ, Celery, Elasticsearch, Vue 3, TypeScript, Docker, CI/CD]
+url: https://comments.185-233-44-60.sslip.io/
+repos:
+  - https://github.com/sni10/dzen-test-back
+  - https://github.com/sni10/dzen-test-front
 order: 1
 ---
 
-Короткое описание сайта: какая задача, стек.
+## Возможности
 
-- Astro, Tailwind
-- Адаптивная вёрстка
+- Вложенные ответы, CAPTCHA, вложения
+- Новые комментарии появляются без перезагрузки (WebSocket)
+- REST и GraphQL API
+- Полнотекстовый поиск
+- Фоновые задачи через очередь
+- Модерация, голоса, закладки

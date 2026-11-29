@@ -2,8 +2,8 @@
 import sharp from 'sharp';
 import path from 'node:path';
 
-interface Props { images: string[]; title: string }
-const { images, title } = Astro.props;
+interface Props { images: string[]; title: string; class?: string }
+const { images, title, class: cls } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // PhotoSwipe needs real sizes up front: read them from public/ at build time
 const slides = await Promise.all(images.map(async (src) => {
@@ -11,12 +11,12 @@ const slides = await Promise.all(images.map(async (src) => {
   return { src: base + src, width, height };
 }));
 ---
-<div class="gallery group relative bg-card-header sm:w-2/5">
+<div class:list={["gallery group relative aspect-video shrink-0 self-center bg-card-header", cls]}>
   <div class="gallery-track flex h-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]">
     {slides.map((s, i) => (
-      <a href={s.src} data-pswp-width={s.width} data-pswp-height={s.height} class="block w-full shrink-0 snap-center">
+      <a href={s.src} data-pswp-width={s.width} data-pswp-height={s.height} class="block h-full w-full shrink-0 snap-center">
         <img src={s.src} alt={`${title} — ${i + 1}`} width={s.width} height={s.height} loading="lazy"
-             class="aspect-video h-full w-full object-cover" />
+             class="h-full w-full object-cover object-top" />
       </a>
     ))}
   </div>

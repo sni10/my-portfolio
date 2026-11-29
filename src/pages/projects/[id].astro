@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Gallery from '../../components/Gallery.astro';
+import Links from '../../components/Links.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const back = p.data.kind === 'github' ? `${base}/github/` : `${base}/`;
+---
+<Layout title={p.data.title}>
+  <a href={back} class="mb-6 inline-block text-sm font-semibold">← Все проекты</a>
+  <div class="overflow-hidden rounded-xl border border-line shadow-sm">
+    <Gallery images={p.data.images} title={p.data.title} />
+  </div>
+  <div class="mt-6 flex flex-col gap-4">
+    <p class="text-lg text-muted">{p.data.summary}</p>
+    {p.data.stack.length > 0 && <ul class="flex flex-wrap gap-1.5">{p.data.stack.map((s) => <li class="chip">{s}</li>)}</ul>}
+    <Links url={p.data.url} repos={p.data.repos} />
+  </div>
+  <div class="prose mt-8 max-w-none prose-a:text-accent"><Content /></div>
+</Layout>

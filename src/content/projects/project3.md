@@ -1,14 +1,22 @@
 ---
-title: Проект 3
+title: ArtAI.win
+summary: Галерея AI-изображений с автоматической загрузкой, категориями, коллекциями и поиском похожих фото по векторам.
 images:
   - /media/project3/img.png
   - /media/project3/img_1.png
   - /media/project3/img_2.png
+stack: [Python, DRF, PostgreSQL, pgvector, Vue 3 SSR, Tailwind, PhotoSwipe, Docker, CI/CD]
 url: https://artai.win/
+repos:
+  - https://github.com/sni10/image-gallery
+  - https://github.com/sni10/image-gallery-front
 order: 3
 ---
 
-Короткое описание сайта: что за клиент, какая задача, стек.
+## Возможности
 
-- Astro, Tailwind
-- Адаптивная вёрстка
+- Лента с бесконечной прокруткой и лайтбоксом
+- Категории, избранное, коллекции
+- Поиск похожих изображений по векторам
+- Аккаунты пользователей и модерация
+- Автоматическая загрузка фото через API

@@ -1,21 +1,26 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Gallery from './Gallery.astro';
+import Links from './Links.astro';
 const { kind } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const projects = (await getCollection('projects', (p) => p.data.kind === kind))
   .sort((a, b) => a.data.order - b.data.order);
-const items = await Promise.all(projects.map(async (p) => ({ p, Content: (await render(p)).Content })));
 ---
 <div class="flex flex-col gap-8">
-  {items.map(({ p, Content }, i) => (
+  {projects.map((p, i) => (
     <article id={p.id} class:list={['reveal card', i % 2 ? 'from-right sm:flex-row-reverse' : 'from-left']}>
-      <Gallery images={p.data.images} title={p.data.title} />
-      <div class="flex flex-1 flex-col p-6">
-        <h2 class="text-2xl font-semibold">{p.data.title}</h2>
-        {p.data.url.map((u) => <a href={u} target="_blank" rel="noopener" class="mt-1 text-sm">{u}</a>)}
-        <div class="prose prose-sm mt-4 max-w-none text-muted prose-a:text-accent"><Content /></div>
+      <Gallery images={p.data.images} title={p.data.title} class="sm:w-1/2" />
+      <div class="flex flex-1 flex-col justify-center gap-4 p-6">
+        <h2 class="text-2xl font-semibold"><a href={`${base}/projects/${p.id}/`} class="text-ink hover:text-accent">{p.data.title}</a></h2>
+        <p class="text-muted">{p.data.summary}</p>
+        {p.data.stack.length > 0 && (
+          <ul class="flex flex-wrap gap-1.5">{p.data.stack.map((s) => <li class="chip">{s}</li>)}</ul>
+        )}
+        <Links url={p.data.url} repos={p.data.repos} />
+        {p.body?.trim() && <a href={`${base}/projects/${p.id}/`} class="text-sm font-semibold">Подробнее →</a>}
       </div>
     </article>
   ))}
-  {items.length === 0 && <p class="text-muted">Пока пусто.</p>}
+  {projects.length === 0 && <p class="text-muted">Пока пусто.</p>}
 </div>
