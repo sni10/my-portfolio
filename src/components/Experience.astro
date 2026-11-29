@@ -1,0 +1,48 @@
+---
+import { type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+
+type Job = { when: string; role: string; company: string; text: Record<Lang, string>; stack: string };
+const jobs: Job[] = [
+  { when: '2025 – 2026', role: 'Software Engineer', company: 'Hyperflow Finance',
+    text: { ru: 'Индексация блокчейн-данных: GraphQL API для блоков, транзакций и логов в ClickHouse, кеш на Redis.',
+            uk: 'Індексація блокчейн-даних: GraphQL API для блоків, транзакцій і логів у ClickHouse, кеш на Redis.',
+            en: 'Blockchain data indexing: a GraphQL API for blocks, transactions and logs in ClickHouse, Redis cache.' },
+    stack: 'Python · GraphQL · ClickHouse · Redis' },
+  { when: '2024 – 2025', role: 'Software Engineer', company: 'MayaB (Bezoxx)',
+    text: { ru: 'Сбор данных Amazon и Walmart (100K+ товаров в день), ETL в реальном времени, EDI-интеграции с брендами.',
+            uk: 'Збір даних Amazon і Walmart (100K+ товарів на день), ETL у реальному часі, EDI-інтеграції з брендами.',
+            en: 'Amazon and Walmart data extraction (100K+ products a day), real-time ETL, EDI integrations with brands.' },
+    stack: 'Python · PHP · Kafka · Airflow · ClickHouse' },
+  { when: '2023 – 2024', role: 'Python Developer', company: { ru: 'Свои проекты', uk: 'Власні проєкти', en: 'Own projects' }[lang],
+    text: { ru: 'Локальные LLM-пайплайны: агрегатор новостей с фактчекингом, генерация изображений в ComfyUI с автопубликацией.',
+            uk: 'Локальні LLM-пайплайни: агрегатор новин з фактчекінгом, генерація зображень у ComfyUI з автопублікацією.',
+            en: 'Local LLM pipelines: a fact-checked news aggregator, ComfyUI image generation with auto-publishing.' },
+    stack: 'Python · LM Studio · ComfyUI' },
+  { when: '2018 – 2023', role: 'Backend → Software Engineer', company: 'Autodoc',
+    text: { ru: 'Бэкенд Autodoc.eu и складской системы, затем DWH: ETL, Data Lake и витрины, потоки OLTP → OLAP.',
+            uk: 'Бекенд Autodoc.eu і складської системи, потім DWH: ETL, Data Lake і вітрини, потоки OLTP → OLAP.',
+            en: 'Autodoc.eu and warehouse system backend, then DWH: ETL, data lake and marts, OLTP → OLAP flows.' },
+    stack: 'Python · PHP · ClickHouse · Kafka · Airflow · RabbitMQ' },
+  { when: '2011 – 2018', role: 'PHP Developer', company: { ru: 'Фриланс, v-jet, «ШАГ», «Стеко»', uk: 'Фриланс, v-jet, «ШАГ», «Стеко»', en: 'Freelance, v-jet, IT Step, Steko' }[lang],
+    text: { ru: 'Интернет-магазины, ERP, платформа обучения для сети академий в 23 странах, партнёрская сеть с интеграцией 1С.',
+            uk: 'Інтернет-магазини, ERP, платформа навчання для мережі академій у 23 країнах, партнерська мережа з інтеграцією 1С.',
+            en: 'Online stores, ERP, an e-learning platform for an academy network in 23 countries, a partner network with 1C integration.' },
+    stack: 'PHP · Yii2 · Laravel · MySQL · Vue.js' },
+];
+const title = { ru: 'Опыт', uk: 'Досвід', en: 'Experience' }[lang];
+---
+<section class="mb-12">
+  <h2 class="mb-6 text-2xl font-bold">{title}</h2>
+  <ol class="relative ml-2 border-l-2 border-line">
+    {jobs.map((j) => (
+      <li class="relative mb-6 pl-6 last:mb-0">
+        <span aria-hidden="true" class="absolute -left-[7px] top-1.5 size-3 rounded-full bg-accent ring-4 ring-page"></span>
+        <p class="text-sm font-medium text-muted">{j.when}</p>
+        <h3 class="font-semibold">{j.role} · <span class="text-accent">{j.company}</span></h3>
+        <p class="mt-1 text-muted">{j.text[lang]}</p>
+        <p class="mt-1 text-xs text-muted/80">{j.stack}</p>
+      </li>
+    ))}
+  </ol>
+</section>
