@@ -1,0 +1,11 @@
+---
+// Site domains and repo names as compact chips
+const { url = [], repos = [], api = [] } = Astro.props as { url?: string[]; repos?: string[]; api?: string[] };
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+const repo = (u: string) => new URL(u).pathname.split('/').filter(Boolean).pop();
+---
+<div class="flex flex-wrap gap-2 text-sm">
+  {url.map((u) => <a href={u} target="_blank" rel="noopener" class="chip-link">↗ {host(u)}</a>)}
+  {repos.map((u) => <a href={u} target="_blank" rel="noopener" class="chip-link">GitHub: {repo(u)}</a>)}
+  {api.map((u) => <a href={u} target="_blank" rel="noopener" class="chip-link">{/graphql/i.test(u) ? 'GraphQL' : 'API docs'}</a>)}
+</div>
