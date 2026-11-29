@@ -1,4 +1,4 @@
 ---
 title: Finance Digest
-summary: "A daily digest of finance, markets, gold and oil with a rough forecast. Built by local LLMs, sent to Telegram."
+summary: "A markets digest in Telegram twice a day: top events from 41 sources and a rough gold, Brent and WTI forecast. Written by local LLMs."
 ---

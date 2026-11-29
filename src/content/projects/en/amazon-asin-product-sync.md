@@ -1,4 +1,4 @@
 ---
 title: Amazon ASIN Product Sync
-summary: "Finds and syncs ASINs by UPC / EAN / GTIN through Amazon SP-API, Google Sheets and Kafka."
+summary: "Resolves ASINs by UPC / EAN / GTIN via Amazon SP-API and syncs the results between Kafka and Google Sheets."
 ---
