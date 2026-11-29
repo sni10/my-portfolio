@@ -1,4 +1,4 @@
 ---
 title: Tasks Laravel REST API
-summary: "A REST API for shared task and team management with Sanctum authentication."
+summary: "A collaboration REST API: tasks, comments, teams and members. Sanctum with access and refresh tokens, service → repository layers."
 ---

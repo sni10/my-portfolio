@@ -1,4 +1,4 @@
 ---
 title: Keepa API Data Extractor
-summary: "Searches Keepa API products by brand and period with token limit control. Results go to RabbitMQ."
+summary: "A Symfony Messenger worker: searches Keepa for a brand and period within token limits and publishes every ASIN to RabbitMQ."
 ---

@@ -1,4 +1,4 @@
 ---
 title: Price Calc Decorator
-summary: "A dynamic pricing REST API: a discount chain built on Decorator + Strategy for any configurable product."
+summary: "An order pricing REST API: category, region, seller and volume discounts stack as a decorator chain (Strategy + Decorator)."
 ---

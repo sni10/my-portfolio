@@ -1,4 +1,4 @@
 ---
 title: ETL-Orchestrator
-summary: "ETL-оркестратор на Apache Airflow: DAG-и за конфігами, PostgreSQL-джерела та вітрини, брокери Kafka / RabbitMQ / Redis."
+summary: "ETL на Apache Airflow, де кожен DAG — лише конфіг: інкрементальне вивантаження PostgreSQL у Kafka / RabbitMQ / Redis і upsert назад."
 ---
