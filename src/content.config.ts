@@ -11,7 +11,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string().max(200), // 1-2 sentences for the card; the md body goes to the project page
-    images: z.array(z.string()).min(1).optional(), // /media/project1/1.png ... (files in public/)
+    images: z.array(z.string()).optional(), // /media/project1/1.png ... (files in public/); none = card without a gallery
     stack: z.array(z.string()).optional(),
     kind: z.enum(['site', 'github']).optional(),
     url: links, // live site(s)

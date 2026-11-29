@@ -42,9 +42,8 @@ export async function getProjects(lang: Lang): Promise<Project[]> {
       const id = ru.id.slice(defaultLang.length + 1);
       const tr = byId.get(`${lang}/${id}`) ?? ru;
       const d = ru.data;
-      if (!d.images) throw new Error(`${ru.id}: images are required in the ${defaultLang} file`);
       return {
-        id, title: tr.data.title, summary: tr.data.summary, images: d.images, stack: d.stack ?? [],
+        id, title: tr.data.title, summary: tr.data.summary, images: d.images ?? [], stack: d.stack ?? [],
         kind: d.kind ?? 'site', url: d.url, repos: d.repos, api: d.api, order: d.order ?? 0, entry: tr,
       };
     })

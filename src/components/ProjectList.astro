@@ -3,12 +3,13 @@ import Gallery from './Gallery.astro';
 import Links from './Links.astro';
 import { href, t, type Lang, type Project } from '../i18n';
 const { projects, lang } = Astro.props as { projects: Project[]; lang: Lang };
+// cards without screenshots (GitHub repos) go two per row
 ---
-<div class="flex flex-col gap-8">
+<div class:list={['gap-8', projects.some((p) => p.images.length) ? 'flex flex-col' : 'grid sm:grid-cols-2']}>
   {projects.map((p, i) => (
     <article id={p.id} class:list={['reveal card', i % 2 ? 'from-right sm:flex-row-reverse' : 'from-left']}>
-      <Gallery images={p.images} title={p.title} lang={lang} class="sm:w-1/2" />
-      <div class="flex flex-1 flex-col justify-center gap-4 p-6">
+      {p.images.length > 0 && <Gallery images={p.images} title={p.title} lang={lang} class="sm:w-1/2" />}
+      <div class="flex flex-1 flex-col gap-4 p-6">
         <h2 class="text-2xl font-semibold"><a href={href(lang, `/projects/${p.id}/`)} class="text-ink hover:text-accent">{p.title}</a></h2>
         <p class="text-muted">{p.summary}</p>
         {p.stack.length > 0 && <ul class="flex flex-wrap gap-1.5">{p.stack.map((s) => <li class="chip">{s}</li>)}</ul>}
