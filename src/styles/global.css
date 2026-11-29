@@ -53,3 +53,13 @@
     @apply absolute top-1/2 grid size-9 -translate-y-1/2 cursor-pointer place-items-center rounded-full bg-card/90 text-xl leading-none text-ink shadow transition-opacity hover:text-accent sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100;
   }
 }
+
+@layer components {
+  .chip {
+    @apply rounded-full bg-card-header px-2.5 py-0.5 text-xs font-medium text-ink;
+  }
+
+  .chip-link {
+    @apply rounded-lg border border-line px-2.5 py-1 font-medium no-underline transition-colors hover:border-accent;
+  }
+}

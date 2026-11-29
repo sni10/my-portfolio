@@ -1,0 +1,43 @@
+---
+// Every route for every language: /, /github/, /projects/<id>/, with /uk and /en prefixes
+import { render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import ProjectList from '../components/ProjectList.astro';
+import Gallery from '../components/Gallery.astro';
+import Links from '../components/Links.astro';
+import { langs, defaultLang, getProjects, href, t, type Lang } from '../i18n';
+
+export async function getStaticPaths() {
+  const ids = (await getProjects(defaultLang)).map((p) => p.id);
+  const pages = ['', 'github', ...ids.map((id) => `projects/${id}`)];
+  return langs.flatMap((lang) => pages.map((page) => ({
+    params: { path: [lang === defaultLang ? '' : lang, page].filter(Boolean).join('/') || undefined },
+    props: { lang, page },
+  })));
+}
+
+const { lang, page } = Astro.props as { lang: Lang; page: string };
+const s = t[lang];
+const projects = await getProjects(lang);
+const p = page.startsWith('projects/') ? projects.find((x) => `projects/${x.id}` === page)! : null;
+const Content = p && (await render(p.entry)).Content;
+const kind = page === 'github' ? 'github' : 'site';
+---
+{p ? (
+  <Layout lang={lang} page={page} title={p.title}>
+    <a href={href(lang, p.kind === 'github' ? '/github/' : '/')} class="mb-6 inline-block text-sm font-semibold">{s.back}</a>
+    <div class="overflow-hidden rounded-xl border border-line shadow-sm">
+      <Gallery images={p.images} title={p.title} lang={lang} />
+    </div>
+    <div class="mt-6 flex flex-col gap-4">
+      <p class="text-lg text-muted">{p.summary}</p>
+      {p.stack.length > 0 && <ul class="flex flex-wrap gap-1.5">{p.stack.map((x) => <li class="chip">{x}</li>)}</ul>}
+      <Links url={p.url} repos={p.repos} api={p.api} />
+    </div>
+    <div class="prose mt-8 max-w-none prose-a:text-accent">{Content && <Content />}</div>
+  </Layout>
+) : (
+  <Layout lang={lang} page={page} title={kind === 'github' ? s.github : s.projects}>
+    <ProjectList projects={projects.filter((x) => x.kind === kind)} lang={lang} />
+  </Layout>
+)}
