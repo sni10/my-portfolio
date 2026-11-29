@@ -33,6 +33,7 @@ const nav = [
       </div>
     </header>
     <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10">
+      <slot name="top" />
       <h1 class="mb-8 text-3xl font-bold sm:text-4xl">{title}</h1>
       <slot />
     </main>

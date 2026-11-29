@@ -1,0 +1,41 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// photo from public/media; missing file = a circle with initials
+const PHOTO = '/media/photo_2026-04-28_14-27-48.jpg';
+const photo = fs.existsSync(path.join(process.cwd(), 'public', PHOTO)) ? base + PHOTO : null;
+
+const text = {
+  ru: { name: 'Дмитрий', role: 'Backend-разработчик · Python, PHP', meta: '10+ лет · Одесса · удалённо',
+        bio: 'Высоконагруженные API, ETL-пайплайны в реальном времени и аналитические хранилища. Последнее время — индексация блокчейн-данных, e-commerce платформы данных и локальные LLM-пайплайны.' },
+  uk: { name: 'Дмитро', role: 'Backend-розробник · Python, PHP', meta: '10+ років · Одеса · віддалено',
+        bio: 'Високонавантажені API, ETL-пайплайни в реальному часі та аналітичні сховища. Останнім часом — індексація блокчейн-даних, e-commerce платформи даних і локальні LLM-пайплайни.' },
+  en: { name: 'Dmytro', role: 'Backend engineer · Python, PHP', meta: '10+ years · Odesa · remote',
+        bio: 'High-load APIs, real-time ETL pipelines and analytical storage. Recent focus: blockchain data indexing, e-commerce data platforms and local LLM pipelines.' },
+}[lang];
+const skills = ['Python', 'PHP', 'Django', 'Symfony', 'Laravel', 'ClickHouse', 'Kafka', 'Airflow', 'PostgreSQL', 'Redis', 'GraphQL', 'Docker', 'DDD / CQRS'];
+---
+<section class="card mb-10 items-center gap-6 p-6 sm:p-8">
+  {photo
+    ? <img src={photo} alt={text.name} width="128" height="128" class="size-28 shrink-0 rounded-full object-cover ring-4 ring-card-header sm:size-32" />
+    : <div aria-hidden="true" class="grid size-28 shrink-0 place-items-center rounded-full bg-accent text-4xl font-bold text-white ring-4 ring-card-header sm:size-32">{text.name[0]}</div>}
+  <div class="flex flex-col gap-3 text-center sm:text-left">
+    <div>
+      <h2 class="text-2xl font-bold">{text.name}</h2>
+      <p class="font-semibold text-accent">{text.role}</p>
+      <p class="text-sm text-muted">{text.meta}</p>
+    </div>
+    <p class="text-muted">{text.bio}</p>
+    <ul class="flex flex-wrap justify-center gap-1.5 sm:justify-start">{skills.map((s) => <li class="chip">{s}</li>)}</ul>
+    <div class="flex flex-wrap justify-center gap-2 sm:justify-start">
+      <a href="https://github.com/sni10" target="_blank" rel="noopener" class="chip-link text-sm">GitHub: sni10</a>
+      <a href="https://www.linkedin.com/in/moodlet77/" target="_blank" rel="noopener" class="chip-link text-sm">LinkedIn</a>
+      <a href="https://www.work.ua/resumes/2306184/" target="_blank" rel="noopener" class="chip-link text-sm">CV</a>
+      <a href={`${base}/media/STRILETS_DMYTRO_EN.md.pdf`} download="STRILETS_DMYTRO_CV.pdf" class="chip-link text-sm">CV PDF</a>
+    </div>
+  </div>
+</section>
