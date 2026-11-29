@@ -6,3 +6,11 @@ kind: github
 repos: https://github.com/sni10/amazon_asin_product_sync
 order: 3
 ---
+
+## Что делает
+
+- Читает UPC из Kafka, ищет товары в Amazon SP-API и публикует ASIN, название, бренд и маркетплейс.
+- Сохраняет найденные ASIN в Google Sheets.
+- Отправляет очищенные строки из Google Sheets обратно в Kafka без дублей по поставщику, UPC и ASIN.
+
+Три процесса работают постоянно под supervisord.
