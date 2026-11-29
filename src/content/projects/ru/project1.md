@@ -10,6 +10,9 @@ url: https://comments.185-233-44-60.sslip.io/
 repos:
   - https://github.com/sni10/dzen-test-back
   - https://github.com/sni10/dzen-test-front
+api:
+  - https://comments.185-233-44-60.sslip.io/api/docs/#/
+  - https://comments.185-233-44-60.sslip.io/graphql
 order: 1
 ---
 

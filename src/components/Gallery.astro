@@ -1,9 +1,12 @@
 ---
 import sharp from 'sharp';
 import path from 'node:path';
+import { t, type Lang } from '../i18n';
 
-interface Props { images: string[]; title: string; class?: string }
-const { images, title, class: cls } = Astro.props;
+interface Props { images: string[]; title: string; lang: Lang; class?: string }
+const { images, title, lang, class: cls } = Astro.props;
+const s = t[lang];
+const ui = JSON.stringify({ close: s.close, zoom: s.zoom, prev: s.prev, next: s.next, error: s.error });
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // PhotoSwipe needs real sizes up front: read them from public/ at build time
 const slides = await Promise.all(images.map(async (src) => {
@@ -11,7 +14,7 @@ const slides = await Promise.all(images.map(async (src) => {
   return { src: base + src, width, height };
 }));
 ---
-<div class:list={["gallery group relative aspect-video shrink-0 self-center bg-card-header", cls]}>
+<div data-ui={ui} class:list={["gallery group relative aspect-video shrink-0 self-center bg-card-header", cls]}>
   <div class="gallery-track flex h-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]">
     {slides.map((s, i) => (
       <a href={s.src} data-pswp-width={s.width} data-pswp-height={s.height} class="block h-full w-full shrink-0 snap-center">
@@ -22,8 +25,8 @@ const slides = await Promise.all(images.map(async (src) => {
   </div>
   {slides.length > 1 && (
     <>
-      <button type="button" data-dir="-1" aria-label="Предыдущий скриншот" class="gallery-btn left-2">‹</button>
-      <button type="button" data-dir="1" aria-label="Следующий скриншот" class="gallery-btn right-2">›</button>
+      <button type="button" data-dir="-1" aria-label={s.prev} class="gallery-btn left-2">‹</button>
+      <button type="button" data-dir="1" aria-label={s.next} class="gallery-btn right-2">›</button>
       <span class="gallery-count absolute bottom-2 right-2 rounded-full bg-ink/60 px-2 py-0.5 text-xs text-white">1 / {slides.length}</span>
     </>
   )}
@@ -38,6 +41,7 @@ const slides = await Promise.all(images.map(async (src) => {
   // one lightbox per project: slides never mix between cards
   document.querySelectorAll<HTMLElement>('.gallery').forEach((gallery) => {
     const track = gallery.querySelector<HTMLElement>('.gallery-track')!;
+    const ui = JSON.parse(gallery.dataset.ui!);
     const count = gallery.querySelector('.gallery-count');
     const n = track.children.length;
     const current = () => Math.round(track.scrollLeft / track.clientWidth);
@@ -52,11 +56,11 @@ const slides = await Promise.all(images.map(async (src) => {
       children: 'a',
       pswpModule: () => import('photoswipe'),
       loop: false,
-      closeTitle: 'Закрыть',
-      zoomTitle: 'Масштаб',
-      arrowPrevTitle: 'Назад',
-      arrowNextTitle: 'Вперёд',
-      errorMsg: 'Не удалось загрузить картинку',
+      closeTitle: ui.close,
+      zoomTitle: ui.zoom,
+      arrowPrevTitle: ui.prev,
+      arrowNextTitle: ui.next,
+      errorMsg: ui.error,
     });
     lightbox.on('uiRegister', () => {
       lightbox.pswp!.ui!.registerElement({

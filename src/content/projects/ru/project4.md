@@ -11,6 +11,8 @@ repos:
   - https://github.com/sni10/agregator
   - https://github.com/sni10/agregator-backend
   - https://github.com/sni10/agregator-front
+api:
+  - https://api.renews.me/api/docs/#/
 order: 4
 ---
 

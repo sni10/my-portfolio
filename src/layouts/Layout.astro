@@ -1,29 +1,35 @@
 ---
 import '../styles/global.css';
-const { title } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const path = Astro.url.pathname.replace(/\/$/, '');
+import { langs, href, t, type Lang } from '../i18n';
+const { title, lang, page } = Astro.props as { title: string; lang: Lang; page: string };
+const s = t[lang];
+const path = page ? `/${page}/` : '/';
 const nav = [
-  { href: `${base}/`, label: 'Проекты' },
-  { href: `${base}/github/`, label: 'GitHub проекты' },
+  { href: href(lang, '/'), label: s.projects, active: page === '' || page.startsWith('projects/') },
+  { href: href(lang, '/github/'), label: s.github, active: page === 'github' },
 ];
 ---
-<html lang="ru">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} — Портфолио</title>
+    <title>{title} — {s.portfolio}</title>
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={href(l, path)} />)}
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body class="flex min-h-screen flex-col overflow-x-clip">
     <header class="sticky top-0 z-10 border-b border-line bg-card/90 backdrop-blur">
-      <div class="mx-auto flex h-14 max-w-5xl items-center gap-4 px-4">
-        <a href={`${base}/`} class="text-lg font-bold text-ink hover:text-accent">Портфолио</a>
+      <div class="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4">
+        <a href={href(lang, '/')} class="text-lg font-bold text-ink hover:text-accent">{s.portfolio}</a>
         <nav class="ml-auto flex gap-1 text-sm">
-          {nav.map((n) => (
-            <a href={n.href} class:list={['nav-link', path === n.href.replace(/\/$/, '') && 'nav-link-active']}>{n.label}</a>
-          ))}
+          {nav.map((n) => <a href={n.href} class:list={['nav-link', n.active && 'nav-link-active']}>{n.label}</a>)}
         </nav>
+        <div class="flex gap-0.5 border-l border-line pl-2 text-xs uppercase">
+          {langs.map((l) => (
+            <a href={href(l, path)} hreflang={l} aria-current={l === lang ? 'page' : undefined}
+               class:list={['nav-link px-2', l === lang && 'nav-link-active']}>{l === 'uk' ? 'ua' : l}</a>
+          ))}
+        </div>
       </div>
     </header>
     <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-10">

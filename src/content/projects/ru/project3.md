@@ -10,6 +10,8 @@ url: https://artai.win/
 repos:
   - https://github.com/sni10/image-gallery
   - https://github.com/sni10/image-gallery-front
+api:
+  - https://api.artai.win/api/docs/#/
 order: 3
 ---
 
