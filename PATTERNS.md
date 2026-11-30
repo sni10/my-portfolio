@@ -16,6 +16,8 @@
 | | Point-in-time сборка (ASOF JOIN) | `layer2/wide_build.sql` |
 | | Watermark + heartbeat | `clickhouse/init.sql` (`cdc_progress`), `mysql/init.sql` |
 | | Шардированные воркеры с checkpoint, идемпотентная перезапись | `layer2/worker.py`, `wide_progress` |
+| | Общий слой без схемы (одна таблица, строка в JSON) | `clickhouse/init.sql` (`cdc_raw`) |
+| | Инкрементальный снапшот по сигналу, без остановки потока | `mysql/init.sql` (`debezium_signal`), `debezium/shop.json` |
 | ETL-Orchestrator | Layered | `dags/` → `src/services/` → `src/database/` |
 | | Factory | `src/factories/`, `src/message_broker/factory.py` |
 | | Repository | `src/database/repositories/` |
