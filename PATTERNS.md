@@ -11,6 +11,11 @@
 | | Repository за интерфейсами | `app/Contracts/`, `app/Repositories/` |
 | Tasks-Laravel-REST-API | Repository за интерфейсами | `app/Contracts/`, `app/Repositories/` |
 | | Service Layer | `app/Services/` |
+| dwh-pipe | CDC (Debezium, binlog) | `debezium/shop.json` |
+| | Версионированный журнал строк (append-only, последняя версия — истина) | `clickhouse/init.sql` |
+| | Point-in-time сборка (ASOF JOIN) | `layer2/wide_build.sql` |
+| | Watermark + heartbeat | `clickhouse/init.sql` (`cdc_progress`), `mysql/init.sql` |
+| | Шардированные воркеры с checkpoint, идемпотентная перезапись | `layer2/worker.py`, `wide_progress` |
 | ETL-Orchestrator | Layered | `dags/` → `src/services/` → `src/database/` |
 | | Factory | `src/factories/`, `src/message_broker/factory.py` |
 | | Repository | `src/database/repositories/` |
