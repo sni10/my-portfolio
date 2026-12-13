@@ -12,6 +12,7 @@ repos:
   - https://github.com/sni10/image-gallery-front
 api:
   - https://api.artai.win/api/docs/#/
+demo: demo@artai.win / demo
 order: 3
 ---
 
@@ -22,5 +23,3 @@ order: 3
 - Поиск похожих изображений по векторам
 - Аккаунты пользователей и модерация
 - Автоматическая загрузка фото через API
-
-**Демо-вход:** `demo@artai.win / demo`

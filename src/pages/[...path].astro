@@ -35,6 +35,7 @@ const kind = page === 'github' ? 'github' : 'site';
     )}
     <div class="mt-6 flex flex-col gap-4">
       <p class="text-lg text-muted">{p.summary}</p>
+      {p.demo && <p>{s.demo} <code>{p.demo}</code></p>}
       {p.stack.length > 0 && <ul class="flex flex-wrap gap-1.5">{p.stack.map((x) => <li class="chip">{x}</li>)}</ul>}
       <Links url={p.url} repos={p.repos} api={p.api} />
     </div>

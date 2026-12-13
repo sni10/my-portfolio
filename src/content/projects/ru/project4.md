@@ -13,6 +13,7 @@ repos:
   - https://github.com/sni10/agregator-front
 api:
   - https://api.renews.me/api/docs/#/
+demo: demo@renews.me / demo
 order: 4
 ---
 
@@ -25,5 +26,3 @@ order: 4
 5. Публикация на сайт через publishing API. Сомнительные материалы попадают на ручную проверку в админке.
 
 Без платных API: все модели работают на домашней RTX 3060.
-
-**Демо-вход:** `demo@renews.me / demo`

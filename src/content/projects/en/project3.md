@@ -10,5 +10,3 @@ summary: A photo gallery with themed collections, favorites and vector-based sim
 - Similar image search by vectors
 - User accounts and moderation
 - Automatic photo uploads through the API
-
-**Demo login:** `demo@artai.win / demo`

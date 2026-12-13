@@ -12,6 +12,7 @@ const { projects, lang } = Astro.props as { projects: Project[]; lang: Lang };
       <div class="flex flex-1 flex-col gap-4 p-6">
         <h2 class="text-2xl font-semibold"><a href={href(lang, `/projects/${p.id}/`)} class="text-ink hover:text-accent">{p.title}</a></h2>
         <p class="text-muted">{p.summary}</p>
+        {p.demo && <p class="text-sm">{t[lang].demo} <code>{p.demo}</code></p>}
         {p.stack.length > 0 && <ul class="flex flex-wrap gap-1.5">{p.stack.map((s) => <li class="chip">{s}</li>)}</ul>}
         <Links url={p.url} repos={p.repos} />
         {p.entry.body?.trim() && <a href={href(lang, `/projects/${p.id}/`)} class="text-sm font-semibold">{t[lang].more}</a>}

@@ -17,6 +17,7 @@ const projects = defineCollection({
     url: links, // live site(s)
     repos: links, // GitHub
     api: links, // API docs / GraphQL, shown on the project page only
+    demo: z.string().optional(), // demo login / password
     order: z.number().optional(),
   }),
 });

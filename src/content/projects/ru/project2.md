@@ -8,6 +8,7 @@ images:
 stack: [Python, Django, PostgreSQL, Tailwind, TailAdmin, Docker, CI/CD]
 url: https://stat.185-233-44-60.sslip.io/
 repos: https://github.com/sni10/stat-dash
+demo: demo / demo
 order: 2
 ---
 
@@ -18,5 +19,3 @@ order: 2
 - Скорость продаж и аренды, доходность аренды
 - Доступность жилья в годах зарплаты
 - Новостройки и застройщики
-
-**Демо-вход:** `demo / demo`

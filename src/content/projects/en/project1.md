@@ -11,5 +11,3 @@ summary: Threaded comments with real-time updates, attachments, full-text search
 - Full-text search
 - Background jobs through a queue
 - Moderation, votes, bookmarks
-
-**Demo login:** `demo / demo`

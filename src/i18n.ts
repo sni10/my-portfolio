@@ -8,21 +8,21 @@ export const t = {
   ru: {
     theme: 'Сменить тему',
     projects: 'Проекты', github: 'GitHub проекты', portfolio: 'Портфолио',
-    desc: 'Дмитрий — backend-разработчик (Python, PHP): высоконагруженные API, ETL-пайплайны, локальные LLM. Проекты и GitHub.', more: 'Подробнее →',
+    desc: 'Дмитрий — backend-разработчик (Python, PHP): высоконагруженные API, ETL-пайплайны, локальные LLM. Проекты и GitHub.', more: 'Подробнее →', demo: 'Демо-вход:',
     back: '← Все проекты', empty: 'Пока пусто.', prev: 'Предыдущий скриншот', next: 'Следующий скриншот',
     close: 'Закрыть', zoom: 'Масштаб', error: 'Не удалось загрузить картинку',
   },
   uk: {
     theme: 'Змінити тему',
     projects: 'Проєкти', github: 'GitHub проєкти', portfolio: 'Портфоліо',
-    desc: 'Дмитро — backend-розробник (Python, PHP): високонавантажені API, ETL-пайплайни, локальні LLM. Проєкти та GitHub.', more: 'Детальніше →',
+    desc: 'Дмитро — backend-розробник (Python, PHP): високонавантажені API, ETL-пайплайни, локальні LLM. Проєкти та GitHub.', more: 'Детальніше →', demo: 'Демо-вхід:',
     back: '← Усі проєкти', empty: 'Поки порожньо.', prev: 'Попередній скріншот', next: 'Наступний скріншот',
     close: 'Закрити', zoom: 'Масштаб', error: 'Не вдалося завантажити зображення',
   },
   en: {
     theme: 'Toggle theme',
     projects: 'Projects', github: 'GitHub projects', portfolio: 'Portfolio',
-    desc: 'Dmytro — backend engineer (Python, PHP): high-load APIs, ETL pipelines, local LLMs. Projects and GitHub.', more: 'Details →',
+    desc: 'Dmytro — backend engineer (Python, PHP): high-load APIs, ETL pipelines, local LLMs. Projects and GitHub.', more: 'Details →', demo: 'Demo login:',
     back: '← All projects', empty: 'Nothing here yet.', prev: 'Previous screenshot', next: 'Next screenshot',
     close: 'Close', zoom: 'Zoom', error: 'The image could not be loaded',
   },
@@ -37,7 +37,7 @@ export const href = (lang: Lang, path = '/') =>
 
 export type Project = {
   id: string; title: string; summary: string; images: string[]; stack: string[];
-  kind: 'site' | 'github'; url: string[]; repos: string[]; api: string[]; order: number;
+  kind: 'site' | 'github'; url: string[]; repos: string[]; api: string[]; demo?: string; order: number;
   entry: CollectionEntry<'projects'>; // the translated md, for its body
 };
 
@@ -53,7 +53,7 @@ export async function getProjects(lang: Lang): Promise<Project[]> {
       const d = ru.data;
       return {
         id, title: tr.data.title, summary: tr.data.summary, images: d.images ?? [], stack: d.stack ?? [],
-        kind: d.kind ?? 'site', url: d.url, repos: d.repos, api: d.api, order: d.order ?? 0, entry: tr,
+        kind: d.kind ?? 'site', url: d.url, repos: d.repos, api: d.api, demo: d.demo, order: d.order ?? 0, entry: tr,
       };
     })
     .sort((a, b) => a.order - b.order);

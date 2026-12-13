@@ -12,5 +12,3 @@ summary: A news aggregator with an automated pipeline. Local LLMs collect events
 5. Cards go to the site through a publishing API. Doubtful ones wait for manual review in the admin.
 
 No paid APIs: every model runs on a home RTX 3060.
-
-**Demo login:** `demo@renews.me / demo`

@@ -13,6 +13,7 @@ repos:
 api:
   - https://comments.185-233-44-60.sslip.io/api/docs/#/
   - https://comments.185-233-44-60.sslip.io/graphql
+demo: demo / demo
 order: 1
 ---
 
@@ -24,5 +25,3 @@ order: 1
 - Полнотекстовый поиск
 - Фоновые задачи через очередь
 - Модерация, голоса, закладки
-
-**Демо-вход:** `demo / demo`
