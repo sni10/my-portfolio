@@ -10,3 +10,5 @@ summary: A housing price dashboard for 22 Ukrainian cities. Sale and rent, affor
 - How fast flats sell or rent, rental yield
 - Affordability in years of salary
 - New buildings and developers
+
+**Demo login:** `demo / demo`
